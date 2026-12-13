@@ -95,6 +95,38 @@
     </section>
 
 </script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+    const figures = [...document.querySelectorAll(".project-figure")];
+
+    // Automatically number captions
+    figures.forEach((figure, index) => {
+
+        const caption = figure.querySelector(".caption");
+        const number = index + 1;
+
+        if (caption) {
+            const label = document.createElement("strong");
+            label.textContent = `Figure ${number}. `;
+            caption.prepend(label);
+        }
+    });
+
+    // Automatically number references in the text
+    document.querySelectorAll(".figure-ref").forEach(link => {
+
+        const id = link.getAttribute("href").substring(1);
+        const figure = document.getElementById(id);
+        const number = figures.indexOf(figure) + 1;
+
+        if (figure && number > 0) {
+            link.textContent = `Figure ${number}`;
+        }
+
+    });
+
+});
+</script>
 </script>
   <h2>References</h2>
 <div id="references"></div>
