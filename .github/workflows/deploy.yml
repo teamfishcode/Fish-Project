@@ -4,7 +4,7 @@ name: Build and publish research website
 on:
   push:
     branches:
-      - main
+      - Changing-pages-layout
   workflow_dispatch:
 
 permissions:
