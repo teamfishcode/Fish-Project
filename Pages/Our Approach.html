@@ -29,7 +29,11 @@ footer { text-align: center; padding: 20px; color: #555; }
 <body>
 <header><h1>Zebrafish Heart Rate Group Project</h1></header>
 <nav aria-label="Main navigation">
-<a href="index.html">Home</a><a href="about.html">About</a><a href="project.html">Our Project</a><a href="anatomy.html">Anatomy</a><a href="methodology.html" aria-current="page">Code &amp; Methodology</a>
+    <a href="Pages/Home Page.html">Home</a>
+    <a href="Pages/On Toxicity Assays.html">On Toxicity Assays</a>
+    <a href="Pages/Zebrafish Anatomy.html">Zebrafish Anatomy</a>
+    <a href="Current Methods.html">Current Methods</a>
+    <a href="Pages/Our Approach.html">Our Approach</a>
 </nav>
 <main>
 <section>
@@ -64,8 +68,20 @@ footer { text-align: center; padding: 20px; color: #555; }
 <ol><li>Open the notebook in Google Colab.</li><li>Mount Google Drive and change the image folder to an accessible directory containing sequential TIFF files.</li><li>Confirm the acquisition frame rate and adjust the effective sampling rate.</li><li>Run the analysis and inspect the resulting frequency spectrum.</li><li>Check that the detected region covers the heart and compare the estimate with a manual measurement.</li></ol>
 <p>The original image dataset is not included in the notebook. Access to suitable images is required to run the analysis. The saved notebook execution currently contains an error caused by the absence of loaded frames.</p>
 </section>
+
 <section>
-<h2>Limitations and Further Development</h2>
+  <h2>Limitations</h2>
+  <p>
+  Going into this project, there are some obvious challenges posed. Most prominently, our data is taken from a plan view. The heart is at the bottom of the zebrafish and, while the zebrafish embryo is transparent, by five days old their organ primordia are well established <span data-cite="transparent_embryos"></span> and much of this tissue is not transparent. Thus, seeing the heart and measuring the pulse from the plan view of our data may not be possible. 
+</p>
+
+    <p>
+      A potential solution to this is changing the angle at which the data is collected, however this also poses challenges. Since the fish are swimming in a container, moving the microscope to a side view would mean viewing them through the side of the containing, introducing lens effects. This would likely then require correction of the data and increase uncertainty in measurements. Additionally, the zebrafish heartbeat appears to be non-uniform from a side view, with certain parts of the heart wall contracting more, and faster, than others <span data-cite="heart_beating_graph"></span>. This could cause issues with reliability as it may mean that, unless video segmentation can be made specific enough to concentrate on a specific part of the heart, different parts of the heart are being measured, and giving different frequencies, at different times.
+    </p>
+</section>
+  
+<section>
+<h2>Further Development</h2>
 <p>The current notebook is a prototype based on classical image processing, not a trained machine learning model. Its accuracy depends on reliable eye detection, visibility of the heart and consistent sampling.</p>
 <ul><li>Improve localisation so the heart region follows fish rotation.</li><li>Identify and reject frames where detection fails.</li><li>Account for missing frames and reduce unwanted signal drift.</li><li>Validate estimates against manual heartbeat counts across multiple larvae.</li><li>Investigate segmentation models to improve anatomical tracking.</li></ul>
 </section>

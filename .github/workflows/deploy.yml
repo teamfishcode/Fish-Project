@@ -1,10 +1,10 @@
-
+  
 name: Build and publish research website
 
 on:
   push:
     branches:
-      - main
+      - Changing-pages-layout
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: fish-project-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
